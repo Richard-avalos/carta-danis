@@ -2,7 +2,9 @@
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
-export default function Letter() {
+export default function Letter(  toggleMusic,
+  isPlaying) {
+  
   return (
     <main className="letter-screen">
 
@@ -76,4 +78,6 @@ export default function Letter() {
 
     </main>
   );
+
+  
 }

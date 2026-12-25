@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import Letter from "./Letter";
 
-export default function Envelope({ onOpen }) {
+export default function Envelope({ onOpen, onContinue,  toggleMusic,
+  isPlaying }) {
   const [opened, setOpened] = useState(false);
 
   const handleOpen = () => {

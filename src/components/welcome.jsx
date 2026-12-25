@@ -1,13 +1,20 @@
 
 import { useMemo, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Music2, VolumeX, Sparkles } from "lucide-react";
 import Envelope from "./Envelope";
+import {
+  Music2,
+  Music,
+  VolumeX,
+  Sparkles,
+  ArrowDown
+} from "lucide-react";
 
-export default function Welcome({ onContinue }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+
+export default function Welcome({ onContinue,   toggleMusic,
+  isPlaying }) {
+
   const [showEnvelope, setShowEnvelope] = useState(false);
-  const audioRef = useRef(null);
 
   // Partículas de nieve
   const snowflakes = useMemo(
@@ -36,22 +43,6 @@ export default function Welcome({ onContinue }) {
     []
   );
 
-  // Música
-  const toggleMusic = async () => {
-    if (!audioRef.current) return;
-
-    try {
-      if (isPlaying) {
-        audioRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        await audioRef.current.play();
-        setIsPlaying(true);
-      }
-    } catch (error) {
-      console.error("No se pudo reproducir la música:", error);
-    }
-  };
 
   // Mostrar sobre
   if (showEnvelope) {
@@ -185,13 +176,6 @@ export default function Welcome({ onContinue }) {
         </span>
       </motion.button>
 
-<audio
-  ref={audioRef}
-  src={`${import.meta.env.BASE_URL}music/cancion.mp3`}
-  loop
-  preload="auto"
-  onEnded={() => setIsPlaying(false)}
-/>
 
     </main>
   );
