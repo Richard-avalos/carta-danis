@@ -185,13 +185,13 @@ export default function Welcome({ onContinue }) {
         </span>
       </motion.button>
 
-      <audio
-        ref={audioRef}
-        src="/music/christmas.mp3"
-        loop
-        preload="none"
-        onEnded={() => setIsPlaying(false)}
-      />
+<audio
+  ref={audioRef}
+  src={`${import.meta.env.BASE_URL}music/cancion.mp3`}
+  loop
+  preload="auto"
+  onEnded={() => setIsPlaying(false)}
+/>
 
     </main>
   );
